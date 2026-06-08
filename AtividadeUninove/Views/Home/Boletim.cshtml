@@ -1,0 +1,38 @@
+@{
+    var disciplinas = ViewBag.Disciplinas as List<string>;
+    var notas = ViewBag.Notas as List<double>;
+    double soma = 0;
+}
+
+<h2>Boletim de Notas</h2>
+
+<table border="1">
+    <tr>
+        <th>Disciplina</th>
+        <th>Nota</th>
+        <th>Status</th>
+        <th>Conceito</th>
+    </tr>
+
+    @for (int i = 0; i < disciplinas.Count; i++)
+    {
+        soma += notas[i];
+        string status = notas[i] >= 7 ? "Aprovado" : "Reprovado";
+        string cor = notas[i] >= 7 ? "green" : "red";
+
+        string conceito;
+        if (notas[i] >= 9) conceito = "A";
+        else if (notas[i] >= 7) conceito = "B";
+        else if (notas[i] >= 5) conceito = "C";
+        else conceito = "D";
+
+        <tr>
+            <td>@disciplinas[i]</td>
+            <td>@notas[i]</td>
+            <td style="color: @cor">@status</td>
+            <td>@conceito</td>
+        </tr>
+    }
+</table>
+
+<p>Média Geral: @((soma / disciplinas.Count).ToString("F1"))</p>
